@@ -1,0 +1,23 @@
+<idea-plugin>
+    <id>com.lbh.studiotodo</id>
+    <name>Project Todo List</name>
+    <vendor>lbh</vendor>
+    <description>在 Android Studio 中为每个项目管理本地待办事项。</description>
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow
+            id="Todo List"
+            anchor="right"
+            icon="AllIcons.Toolwindows.ToolWindowTodo"
+            factoryClass="com.lbh.studiotodo.TodoToolWindowFactory" />
+    </extensions>
+
+    <actions>
+        <action id="com.lbh.studiotodo.CreateTodoFromEditor"
+                class="com.lbh.studiotodo.CreateTodoFromEditorAction"
+                text="创建待办">
+            <add-to-group group-id="EditorPopupMenu" anchor="last" />
+        </action>
+    </actions>
+</idea-plugin>
