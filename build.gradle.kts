@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.lbh.studiotodo"
-version = "1.0.2"
+version = "1.0.3"
 
 val androidStudioPath = providers.gradleProperty("androidStudioPath")
     .orElse("/Applications/Android Studio.app")

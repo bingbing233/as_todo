@@ -3,6 +3,7 @@ package com.lbh.studiotodo
 import com.intellij.openapi.components.Service
 import com.intellij.openapi.components.service
 import com.intellij.openapi.project.Project
+import com.lbh.studiotodo.TodoBundle.message
 import javax.swing.table.AbstractTableModel
 
 @Service(Service.Level.PROJECT)
@@ -17,7 +18,7 @@ internal class TodoTableModel(project: Project) : AbstractTableModel() {
     override fun getColumnCount(): Int = 2
 
     override fun getColumnName(column: Int): String =
-        if (column == COMPLETED_COLUMN) "完成" else "待办事项"
+        if (column == COMPLETED_COLUMN) message("todo.column.completed") else message("todo.column.title")
 
     override fun getColumnClass(columnIndex: Int): Class<*> =
         if (columnIndex == COMPLETED_COLUMN) Boolean::class.javaObjectType else String::class.java

@@ -14,6 +14,7 @@ import com.intellij.ui.components.JBTextField
 import com.intellij.ui.table.JBTable
 import com.intellij.util.ui.JBUI
 import com.intellij.util.ui.UIUtil
+import com.lbh.studiotodo.TodoBundle.message
 import com.lbh.studiotodo.TodoTableModel.Companion.COMPLETED_COLUMN
 import com.lbh.studiotodo.TodoTableModel.Companion.TITLE_COLUMN
 import java.awt.BorderLayout
@@ -38,7 +39,7 @@ internal class TodoPanel(
     private val model: TodoTableModel,
 ) : JPanel(BorderLayout(0, JBUI.scale(8))), Disposable {
     val titleField = JBTextField().apply {
-        emptyText.setText("输入待办事项")
+        emptyText.setText(message("todo.input.placeholder"))
     }
     private val pendingLabel = JBLabel()
     private val pendingCountListener = TableModelListener { updatePendingCount() }
@@ -49,11 +50,11 @@ internal class TodoPanel(
         sortsOnUpdates = true
     }
     private val table = createTable()
-    private val addButton = JButton("新增")
-    private val moveUpButton = actionButton(AllIcons.Actions.MoveUp, "上移")
-    private val moveDownButton = actionButton(AllIcons.Actions.MoveDown, "下移")
-    private val deleteButton = actionButton(AllIcons.General.Delete, "删除")
-    private val openSourceButton = actionButton(AllIcons.Actions.EditSource, "跳转到来源")
+    private val addButton = JButton(message("todo.add"))
+    private val moveUpButton = actionButton(AllIcons.Actions.MoveUp, message("todo.move.up"))
+    private val moveDownButton = actionButton(AllIcons.Actions.MoveDown, message("todo.move.down"))
+    private val deleteButton = actionButton(AllIcons.General.Delete, message("todo.delete"))
+    private val openSourceButton = actionButton(AllIcons.Actions.EditSource, message("todo.open.source"))
     private val currentFilter: TodoFilter
         get() = filterBox.selectedItem as? TodoFilter ?: TodoFilter.ALL
 
@@ -135,7 +136,7 @@ internal class TodoPanel(
     }
 
     private fun updatePendingCount() {
-        pendingLabel.text = "${model.pendingCount} 项待办"
+        pendingLabel.text = message("todo.pending.count", model.pendingCount)
     }
 
     private fun updateFilter() {
@@ -181,7 +182,7 @@ internal class TodoPanel(
         val file = VirtualFileManager.getInstance().findFileByUrl(source.fileUrl)
         val descriptor = file?.let { OpenFileDescriptor(project, it, source.line, source.column) }
         if (descriptor == null || !descriptor.canNavigate()) {
-            Messages.showInfoMessage(project, "无法打开来源文件，文件可能已移动或删除。", "跳转到来源")
+            Messages.showInfoMessage(project, message("todo.open.source.unavailable"), message("todo.open.source"))
             return
         }
         descriptor.navigate(true)
@@ -218,9 +219,9 @@ internal class TodoPanel(
 }
 
 private enum class TodoFilter(private val label: String, val completed: Boolean?, val emptyMessage: String) {
-    ALL("全部", null, "还没有待办事项"),
-    PENDING("未完成", false, "没有未完成的待办"),
-    COMPLETED("已完成", true, "没有已完成的待办");
+    ALL(message("todo.filter.all"), null, message("todo.empty.all")),
+    PENDING(message("todo.filter.pending"), false, message("todo.empty.pending")),
+    COMPLETED(message("todo.filter.completed"), true, message("todo.empty.completed"));
 
     override fun toString(): String = label
 }
@@ -260,7 +261,7 @@ private class TodoTitleEditor(private val titleField: JBTextField = JBTextField(
     override fun stopCellEditing(): Boolean {
         if (titleField.text.isBlank()) {
             titleField.putClientProperty("JComponent.outline", "error")
-            titleField.toolTipText = "待办标题不能为空"
+            titleField.toolTipText = message("todo.title.required")
             return false
         }
         return super.stopCellEditing()

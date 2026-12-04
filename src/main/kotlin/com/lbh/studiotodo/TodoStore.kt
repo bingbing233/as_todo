@@ -6,16 +6,17 @@ import com.intellij.openapi.components.State
 import com.intellij.openapi.components.Storage
 import com.intellij.openapi.components.StoragePathMacros
 
+// XML 序列化器需要可写字段，业务更新仍通过 copy 发布新状态。
 data class TodoItem(
-    @JvmField val title: String = "",
-    @JvmField val completed: Boolean = false,
-    @JvmField val source: TodoSource? = null,
+    @JvmField var title: String = "",
+    @JvmField var completed: Boolean = false,
+    @JvmField var source: TodoSource? = null,
 )
 
 data class TodoSource(
-    @JvmField val fileUrl: String = "",
-    @JvmField val line: Int = 0,
-    @JvmField val column: Int = 0,
+    @JvmField var fileUrl: String = "",
+    @JvmField var line: Int = 0,
+    @JvmField var column: Int = 0,
 )
 
 @Service(Service.Level.PROJECT)
@@ -24,7 +25,7 @@ data class TodoSource(
     storages = [Storage(StoragePathMacros.WORKSPACE_FILE)],
 )
 internal class TodoStore : SerializablePersistentStateComponent<TodoStore.TodoState>(TodoState()) {
-    data class TodoState(@JvmField val items: List<TodoItem> = emptyList())
+    data class TodoState(@JvmField var items: List<TodoItem> = emptyList())
 
     val items: List<TodoItem>
         get() = state.items

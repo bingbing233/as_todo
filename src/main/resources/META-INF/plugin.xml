@@ -2,8 +2,9 @@
     <id>com.lbh.studiotodo</id>
     <name>Project Todo List</name>
     <vendor>lbh</vendor>
-    <description>在 Android Studio 中为每个项目管理本地待办事项。</description>
+    <description>Manage a local to-do list for each Android Studio project.</description>
     <depends>com.intellij.modules.platform</depends>
+    <resource-bundle>messages.StudioTodoBundle</resource-bundle>
 
     <extensions defaultExtensionNs="com.intellij">
         <toolWindow
@@ -15,8 +16,7 @@
 
     <actions>
         <action id="com.lbh.studiotodo.CreateTodoFromEditor"
-                class="com.lbh.studiotodo.CreateTodoFromEditorAction"
-                text="创建待办">
+                class="com.lbh.studiotodo.CreateTodoFromEditorAction">
             <add-to-group group-id="EditorPopupMenu" anchor="last" />
         </action>
     </actions>
